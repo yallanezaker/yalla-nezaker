@@ -8436,7 +8436,7 @@ A.innerHTML = '<div class="v54-page v62-page">' +
 '<div class="v54-head"><h1>' + T('الاشتراك', 'Subscription') + '</h1>' +
 '<button class="v54-menu" onclick="home()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
 (on
-? '<div class="v62-on"><b>' + T('اشتراكك شغال ✓', 'Your plan is active ✓') + '</b><small>' + T('باقي', 'Left') + ' ' + dl + ' ' + T('يوم', 'days') + ' · ' + T('ينتهي في', 'ends') + ' <bdi dir="ltr">' + fmtDate(expiry()) + '</bdi></small></div>'
+? '<div class="v62-on"><b>' + T('اشتراكك شغال ✓', 'Your plan is active ✓') + '</b><small>' + ((window.ynIsLife && ynIsLife()) ? T('مدى الحياة', 'Lifetime') : (T('باقي', 'Left') + ' ' + dl + ' ' + T('يوم', 'days') + ' · ' + T('ينتهي في', 'ends') + ' <bdi dir="ltr">' + fmtDate(expiry()) + '</bdi></small></div>'))
 : '<div class="v62-hero"><b>' + T('افتح كل فيديوهات الشرح', 'Unlock all lesson videos') + '</b><small>' + T('اشتراك شهري بسيط — ٥٠ جنيه في الشهر', 'A simple monthly plan — EGP 50') + '</small></div>') +
 takeFlash() +
 '<div class="v62-plans">' +
@@ -8742,7 +8742,7 @@ A.innerHTML = '<div class="v54-page">' +
 '</div>' +
 '<div class="v54-card wide" onclick="YN63.settings()"><i>' + ico('gear') + '</i><b>' + T('الإعدادات', 'Settings') + '</b><small>' + T('مذكراتك والشرح والشكل', 'Notes and look') + '</small></div>' +
 '<h3 class="v54-h">' + T('عن يلا نذاكر', 'About Yalla Nezaker') + '</h3>' +
-row('bag', T('الباقات والاشتراك', 'Plans'), on ? (T('شغال — باقي ', 'Active — ') + dl + T(' يوم', ' days')) : T('الترم والمسة — كل المميزات', 'All features'), 'YN63.sub()') +
+row('bag', T('الباقات والاشتراك', 'Plans'), on ? (((window.ynIsLife && ynIsLife()) ? T('مدى الحياة ✓', 'Lifetime ✓') : (T('شغال — باقي ', 'Active — ') + dl + T(' يوم', ' days')))) : T('الترم والمسة — كل المميزات', 'All features'), 'YN63.sub()') +
 row('shield', T('سياسة الخصوصية', 'Privacy policy'), T('كيف نتعامل مع بياناتك', 'How we handle your data'), 'YN63.privacy()') +
 row('info', T('عن التطبيق', 'About the app'), T('يلا نذاكر — رفيقك في المذاكرة', 'About'), 'YN63.about()') +
 '<button class="v54-out" onclick="YN63.out()">' + ico('out') + '<b>' + T('تسجيل الخروج', 'Sign out') + '</b></button>' +
@@ -8772,4 +8772,8 @@ deleteNow: delNow
 };
 window.ynAccount = accountPage;
 })();</script>
+<script>
+/* v105 — «مدى الحياة»: أي اشتراك بتاريخ أبعد من 2099 بيتحسب مدى الحياة */
+window.ynIsLife = function(){ try{ var u = parseInt(localStorage.getItem('yn_sub_until')||'0',10)||0; return u > 4070908800000 || localStorage.getItem('yn_sub_plan') === 'life'; }catch(e){ return false; } };
+</script>
 </body></html>

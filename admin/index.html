@@ -572,6 +572,10 @@ function fmtSub(ts){
 function subPill(r){
   var until = subOf(r.uid, r.subUntil);
   var now = Date.now();
+  if(until > 4070908800000){
+    return '<span class="pill on" title="مدى الحياة">مدى الحياة ✓</span>' +
+      '<small style="display:block;opacity:.75;font-size:10.5px;margin-top:2px">من غير تاريخ انتهاء</small>';
+  }
   if(until > now){
     var days = Math.ceil((until - now) / 86400000);
     return '<span class="pill on" title="ينتهي في ' + fmtSub(until) + '">مشترك · باقي ' + days + ' يوم</span>' +
@@ -584,6 +588,17 @@ function subPill(r){
   return '<span class="pill">مش مشترك</span>';
 }
 
+function activateLife(uid){
+  var r = null;
+  for(var i=0;i<rows.length;i++){ if(rows[i].uid === uid){ r = rows[i]; break; } }
+  db.collection("users").doc(uid).update({
+    subUntil: 4102444800000, subPlan: "life", subAt: Date.now(), subBy: (auth && auth.currentUser && auth.currentUser.email) || ""
+  }).then(function(){
+    if(r) r.subUntil = 4102444800000;
+    loadSubs(); render();
+    alert("تم التفعيل مدى الحياة ✓");
+  }).catch(function(e){ alert("مش قادر أفعّل مدى الحياة: " + (e && e.code || e)); });
+}
 function activateSub(uid, days){
   var r = null;
   for(var i=0;i<rows.length;i++){ if(rows[i].uid === uid){ r = rows[i]; break; } }
@@ -753,6 +768,7 @@ function renderInApp(list, q){
         '<button class="btn gh" onclick="deleteStudent(\'' + r.uid + '\')">حذف البيانات</button>' +
         '<button class="btn ok" onclick="activateSub(\'' + r.uid + '\',30)">فعّل شهر</button>' +
         '<button class="btn ok" onclick="activateSub(\'' + r.uid + '\',365)">فعّل سنة</button>' +
+        '<button class="btn ok" onclick="activateLife(\'' + r.uid + '\')">مدى الحياة</button>' +
         '<button class="btn no" onclick="cancelSub(\'' + r.uid + '\')">إلغاء الاشتراك</button>' +
       '</div>' : '') +
     '</div>';
