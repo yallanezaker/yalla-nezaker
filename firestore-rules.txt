@@ -177,10 +177,7 @@ service cloud.firestore {
        الأدمن بيولّد الكود. الطالب بيقرا كود معيّن (get) عشان يفعّله،
        وبيقدر يعمل list على الأكواد اللي هو مستعملها بس — مش كل الأكواد. */
     match /codes/{code} {
-      allow get: if isAdmin()
-        || (signedIn()
-            && (resource.data.get('state', 'free') != 'used'
-                || resource.data.get('usedBy', '') == request.auth.uid));
+      allow get: if signedIn();
       allow list: if isAdmin()
         || (signedIn() && resource.data.usedBy == request.auth.uid);
       allow create: if isAdmin()
