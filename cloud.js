@@ -173,7 +173,7 @@
         merged.email = gEmail || "";
         merged.updatedAt = now();
         merged._srv = firebase.firestore.FieldValue.serverTimestamp();
-        tx.set(ref, merged, { merge: false });
+        tx.set(ref, merged, { merge: true });   /* merge عشان منمسحش حقول بيكتبها الأدمن (زي الاشتراك) */
         return merged;
       });
     }).then(function(merged){
