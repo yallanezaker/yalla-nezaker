@@ -2636,7 +2636,7 @@ html += '</span>';
 el.innerHTML = html;
 brand.appendChild(el);
 }
-var OWNER_EMAILS = ["yousefsayed1422011@gmail.com", "nabieh822006@gmail.com"];
+var OWNER_EMAILS = ["yallanezaker.app@gmail.com", "yalla.nezaker.app@gmail.com", "yousefsayed1422011@gmail.com", "nabieh822006@gmail.com"];
 function checkAdmin(){
 if(!ready || !uid) return;
 var em = "";
@@ -2687,11 +2687,13 @@ html += '<p class="n">' + T("سجّل بحساب جوجل عشان تقدّمك 
 return html + '</div>';
 }
 function contactCard(){
-return '<div class="setbox" id="yncontact"><h3>' + T("تواصل مع المطور", "Contact the developer") + '</h3>' +
-'<p class="n">' + T("لو في مشكلة، اقتراح، أو حابب تضيف مادة — كلّمنا على واتساب.", "For a problem, an idea, or a subject you want added, message us on WhatsApp.") + '</p>' +
+return '<div class="setbox" id="yncontact"><h3>' + T("تواصل معنا", "Contact us") + '</h3>' +
+'<p class="n">' + T("لو في مشكلة، اقتراح، أو حابب تضيف مادة — كلّمنا على الرقم ده.", "For a problem, an idea, or a subject you want added, reach us on this number.") + '</p>' +
 '<div class="v-btns" style="display:flex;flex-wrap:wrap;gap:8px">' +
 '<a class="v-btn gh" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none" href="https://wa.me/201065072820" target="_blank" rel="noopener">' +
 T("واتساب", "WhatsApp") + ' · <bdi dir="ltr">01065072820</bdi></a>' +
+'<a class="v-btn gh" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none" href="tel:+201065072820">' +
+T("اتصال", "Call") + ' · <bdi dir="ltr">01065072820</bdi></a>' +
 '</div>' +
 '</div>';
 }
@@ -2806,7 +2808,9 @@ T("مقدرناش نوافق على حسابك. لو في مشكلة أو حاب
 '<button type="button" id="ynreapplybtn" onclick="YNCloud.reapply()" style="padding:12px 22px;border-radius:12px;border:0;background:#ffd76a;color:#2a1c00;font-weight:800;font-size:15px;cursor:pointer">' +
 T("قدّم تاني","Apply again") + '</button>' +
 '<a href="https://wa.me/201065072820" target="_blank" rel="noopener" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#25D366;color:#06281a;font-weight:800;text-decoration:none">' +
-T("كلّم صاحب البرنامج على واتساب","Contact the owner on WhatsApp") + '</a>' +
+T("واتساب","WhatsApp") + ' · <bdi dir="ltr">01065072820</bdi></a>' +
+'<a href="tel:+201065072820" style="display:inline-block;padding:12px 20px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;text-decoration:none">' +
+T("اتصال","Call") + ' · <bdi dir="ltr">01065072820</bdi></a>' +
 '<button type="button" onclick="YNCloud.signOut()" style="padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:14px;cursor:pointer">' +
 T("تسجيل الخروج","Sign out") + '</button>';
 }
@@ -3969,7 +3973,7 @@ shot('assets/shot-lesson.webp', T('الدرس', 'Lesson')) + shot('assets/shot-q
 '</div></section>' +
 '<div class="lfoot"><span>© 2025 - 2026 · ' + T('يلا نذاكر', 'Yalla Nezaker') + '</span>' +
 '<span>' + T('لو محتاج مساعدة: ', 'Need help? ') +
-'<a href="https://wa.me/201065072820" target="_blank" rel="noopener">' + T('كلّمنا على واتساب', 'WhatsApp us') + '</a></span></div>' +
+'<a href="https://wa.me/201065072820" target="_blank" rel="noopener"><bdi dir="ltr">01065072820</bdi></a> · <a href="tel:+201065072820">' + T('اتصال', 'Call') + '</a></span></div>' +
 '</div>';
 }
 function landingPage() {
@@ -7633,7 +7637,7 @@ function close() { var d = document.getElementById('ynupd'); if (d) d.remove(); 
 function download() {
 var b = bridge(); if (!b) return;
 card('<div class="ynupd-in"><b>' + T('بنزّل التحديث…', 'Downloading update…') + '</b><div class="ynupd-bar"><i></i></div></div>');
-fetch('https://nabieh822006-lang.github.io/yalla-nezaker/yalla-nezaker.apk?t=' + Date.now(), { cache: 'no-store' })
+fetch('https://yallanezaker.github.io/yalla-nezaker/yalla-nezaker.apk?t=' + Date.now(), { cache: 'no-store' })
 .then(function (r) { return r.arrayBuffer(); })
 .then(function (buf) {
 var bytes = new Uint8Array(buf), bin = '', CH = 0x8000;
@@ -7657,7 +7661,7 @@ function check() {
 var b = bridge(); if (!b) return;
 var cur = '';
 try { cur = String(b.version() || '0'); } catch (e) { cur = '0'; }
-fetch('https://nabieh822006-lang.github.io/yalla-nezaker/version.json?t=' + Date.now(), { cache: 'no-store' })
+fetch('https://yallanezaker.github.io/yalla-nezaker/version.json?t=' + Date.now(), { cache: 'no-store' })
 .then(function (r) { return r.json(); })
 .then(function (j) {
 var latest = String(j.version || '');

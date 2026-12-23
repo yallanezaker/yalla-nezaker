@@ -392,7 +392,7 @@
     brand.appendChild(el);
   }
 
-  var OWNER_EMAILS = ["yousefsayed1422011@gmail.com", "nabieh822006@gmail.com"];
+  var OWNER_EMAILS = ["yallanezaker.app@gmail.com", "yalla.nezaker.app@gmail.com", "yousefsayed1422011@gmail.com", "nabieh822006@gmail.com"];
   function checkAdmin(){
     if(!ready || !uid) return;
     var em = "";
