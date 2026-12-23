@@ -65,20 +65,11 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if isOwner(uid) || isAdmin() || isSupervisor();
 
-      /* حساب جديد: الطالب ينشئ مستنده بنفسه وبحالة «مستني موافقة» بس */
+      /* أي حساب جديد بيدخل على طول — مفيش انتظار موافقة */
       allow create: if isAdmin()
-        || (isOwner(uid) && preApproved() && statusOf(request.resource.data) == 'approved'
-            && request.resource.data.get('banned', false) == false
-            && request.resource.data.get('vip', '') == '')
-        /* كود دعوة صح: الحساب يبدأ «مقبول» على طول */
-        || (isOwner(uid) && statusOf(request.resource.data) == 'approved'
-            && request.resource.data.get('invite', '') in ['YN2026', 'YALLA2026']
-            && request.resource.data.get('banned', false) == false
-            && request.resource.data.get('vip', '') == ''
-            && request.resource.data.get('badge', '') == '')
         || (
         isOwner(uid)
-        && statusOf(request.resource.data) == 'pending'
+        && statusOf(request.resource.data) == 'approved'
         && request.resource.data.get('banned', false) == false
         && request.resource.data.get('vip', '') == ''
         && validBadge(request.resource.data.get('badge', ''))

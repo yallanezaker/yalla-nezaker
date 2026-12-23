@@ -169,6 +169,7 @@
       return tx.get(ref).then(function(snap){
         var remote = snap.exists ? snap.data() : null;
         var merged = mergeData(mine, remote || {});
+        if(remote && typeof remote.subUntil === "number"){ merged.subUntil = remote.subUntil; }
         merged.email = gEmail || "";
         merged.updatedAt = now();
         merged._srv = firebase.firestore.FieldValue.serverTimestamp();
@@ -203,6 +204,27 @@
     if(pushTimer) clearTimeout(pushTimer);
     setStatus("syncing");
     pushTimer = setTimeout(function(){ pushTimer = null; pushNow("quiet"); }, 2500);
+  }
+
+  /* ---------- الاشتراك (بيتقرا من السحابة) ---------- */
+  function localSub(){ try{ return parseInt(LS.get("yn_sub_until") || "0", 10) || 0; }catch(e){ return 0; } }
+  function bumpSub(until){
+    var u = Number(until || 0);
+    if(!(u > 0)) return;
+    if(u > localSub()){ try{ LS.set("yn_sub_until", String(u)); }catch(e){} }
+  }
+  function pullSub(){
+    if(!ready || !uid || !db) return;
+    try{
+      db.collection("users").doc(uid).get().then(function(s){
+        if(s && s.exists) bumpSub(s.data().subUntil);
+      }).catch(function(){});
+      db.collection("codes").where("usedBy", "==", uid).get().then(function(s){
+        var mx = 0;
+        s.forEach(function(d){ var u = Number((d.data() || {}).until || 0); if(u > mx) mx = u; });
+        bumpSub(mx);
+      }).catch(function(){});
+    }catch(e){}
   }
 
   function enterCloud(user){
@@ -681,31 +703,27 @@
       }, function(){});
     }catch(e){}
   }
+  /* مفيش انتظار موافقة: أي حساب جديد بيتفتح على طول.
+     بننشئ مستند الطالب بحالة approved لو مش موجود، وبعدها البرنامج بيفتح فورًا.
+     الحظر (banned) لسه شغال زي ما هو. */
   function startGate(user){
-    approval = "unknown";
-    if(isAdmin){ approval = "approved"; openApp(); return; }
+    approval = "approved";
     var ref = docRef();
     var prov = "";
     try{ prov = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || ""; }catch(e){}
+    openApp();
     ref.get().then(function(snap){
-      if(!snap.exists){
-        return ref.set({
-          v: 1, name: gName || "", email: gEmail || "", photo: user.photoURL || "",
-          provider: prov, createdAt: now(), status: "pending", lastApply: now(), banned: false, vip: "", badge: "",
-          _srv: firebase.firestore.FieldValue.serverTimestamp()
-        }).then(function(){ return { status: "pending" }; });
+      if(snap.exists){
+        var d = snap.data() || {};
+        if(d.banned === true) lockAccount();
+        return;
       }
-      var d = snap.data() || {};
-      return { status: d.status || "approved" };
-    }).then(function(res){
-      approval = res.status;
-      if(approval === "approved"){ openApp(); }
-      else { paintGate(); }
-      watchGate(ref);   /* نفضل سامعين التغيير عشان لو اتوقف بعدين يتقفل فورًا */
-    }).catch(function(){
-      /* لو مقدرناش نقرأ (نت واقف) نفتح البرنامج بالبيانات المحلية بدل ما نقفله */
-      approval = "approved"; openApp();
-    });
+      return ref.set({
+        v: 1, name: gName || "", email: gEmail || "", photo: user.photoURL || "",
+        provider: prov, createdAt: now(), status: "approved", lastApply: now(), banned: false, vip: "", badge: "",
+        _srv: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }).catch(function(){});
   }
 
   function init(){
@@ -728,6 +746,7 @@
       gName = user.displayName || "";
       if(SESSION !== "g_" + user.uid){ enterCloud(user); }
       else { checkAdmin(); startGate(user); }
+      pullSub();
     });
     try{
       auth.getRedirectResult().then(function(res){
@@ -841,6 +860,7 @@
       else { try{ authPage("login"); }catch(e){} }
     },
     syncNow: function(){ pushNow(); },
+    syncSub: pullSub,
     setBadge: setBadge,
     _gatePreview: function(kind){ approval = kind; paintGate(); },
     reapply: reapply,

@@ -541,11 +541,83 @@ function openClass(code){
   });
 }
 
+var SUBS = {};   /* uid -> أقصى تاريخ انتهاء اشتراك (من الأكواد المستخدمة) */
+
+function loadSubs(){
+  try{
+    db.collection("codes").get().then(function(snap){
+      var m = {};
+      snap.forEach(function(doc){
+        var x = doc.data() || {};
+        if(x.state === "used" && x.usedBy){
+          var u = Number(x.until || 0) || 0;
+          if(u > (m[x.usedBy] || 0)) m[x.usedBy] = u;
+        }
+      });
+      SUBS = m;
+      try{ render(); }catch(e){}
+    }).catch(function(){});
+  }catch(e){}
+}
+
+function subOf(uid, subUntil){
+  var a = Number(subUntil || 0) || 0, b = Number(SUBS[uid] || 0) || 0;
+  return Math.max(a, b);
+}
+
+function fmtSub(ts){
+  try{ var d = new Date(ts); return d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }catch(e){ return ""; }
+}
+
+function subPill(r){
+  var until = subOf(r.uid, r.subUntil);
+  var now = Date.now();
+  if(until > now){
+    var days = Math.ceil((until - now) / 86400000);
+    return '<span class="pill on" title="ينتهي في ' + fmtSub(until) + '">مشترك · باقي ' + days + ' يوم</span>' +
+      '<small style="display:block;opacity:.75;font-size:10.5px;margin-top:2px">ينتهي ' + fmtSub(until) + '</small>';
+  }
+  if(until > 0){
+    return '<span class="pill ban" title="انتهى في ' + fmtSub(until) + '">منتهي</span>' +
+      '<small style="display:block;opacity:.75;font-size:10.5px;margin-top:2px">انتهى ' + fmtSub(until) + '</small>';
+  }
+  return '<span class="pill">مش مشترك</span>';
+}
+
+function activateSub(uid, days){
+  var r = null;
+  for(var i=0;i<rows.length;i++){ if(rows[i].uid === uid){ r = rows[i]; break; } }
+  var cur = subOf(uid, r && r.subUntil);
+  var base = Math.max(Date.now(), cur);
+  var until = base + Number(days) * 86400000;
+  var plan = Number(days) >= 365 ? "year" : "month";
+  db.collection("users").doc(uid).update({
+    subUntil: until, subPlan: plan, subAt: Date.now(), subBy: (auth && auth.currentUser && auth.currentUser.email) || ""
+  }).then(function(){
+    if(r) r.subUntil = until;
+    loadSubs(); render();
+    alert("تم تفعيل الاشتراك لحد " + fmtSub(until));
+  }).catch(function(e){
+    alert("مش قادر أفعّل الاشتراك: " + (e && e.code || e));
+  });
+}
+
+function cancelSub(uid){
+  if(!confirm("متأكد إنك عايز تلغي اشتراك الطالب ده؟")) return;
+  db.collection("users").doc(uid).update({ subUntil: 0, subAt: Date.now() }).then(function(){
+    db.collection("codes").where("usedBy", "==", uid).get().then(function(snap){
+      snap.forEach(function(doc){ doc.ref.update({ until: 0 }).catch(function(){}); });
+    }).catch(function(){});
+    loadSubs(); render();
+  }).catch(function(e){ alert("مش قادر ألغي: " + (e && e.code || e)); });
+}
+
 var USUB = null;
 
 function load(){
   var l0 = document.getElementById("list"); if(l0 && !rows.length) l0.textContent = "بيحمّل…";
   loadReport();
+  loadSubs();
   try{ fillSubjSel(); fillRqSubj(); loadClasses(); loadRequests(); }catch(e){}
   listenUsers();
 }
@@ -578,6 +650,7 @@ function buildRows(snap){
         badge: d.badge || "",
         email: d.email || "",
         status: d.status || "",
+        subUntil: Number(d.subUntil || 0) || 0,
         applied: toMs(d.lastApply || d.createdAt)
       });
     });
@@ -670,6 +743,7 @@ function renderInApp(list, q){
         '<small>' + (r.lastSeen ? ('آخر فتح للبرنامج: ' + fmt(r.lastSeen)) : 'لسه مفتحش البرنامج') +
           ' · أول مرة: ' + fmt(r.created) + ' · دروس: ' + r.done + '</small></div>' +
       '<span class="pill ' + (r.banned ? 'ban' : (r.status === "pending" ? 'wait' : (r.status === "rejected" ? 'ban' : (isOnline(r.lastSeen) ? 'on' : '')))) + '">' + (r.banned ? 'محظور' : stText(r.status)) + '</span>' +
+      '<div style="min-width:96px;text-align:center">' + subPill(r) + '</div>' +
       (ROLE === "admin" ? '<div class="acts">' +
         '<select class="bdsel" onchange="setBadge(\'' + r.uid + '\', this.value)">' + badgeOptions(r.badge, vipLevel(r.vip)) + '</select>' +
         '<button class="btn ' + (r.banned ? 'ok' : 'no') + '" onclick="toggleBan(\'' + r.uid + '\',' + (r.banned ? 'false' : 'true') + ')">' + (r.banned ? 'فك الحظر' : 'حظر') + '</button>' +
@@ -677,6 +751,9 @@ function renderInApp(list, q){
         '<select class="bdsel" onchange="setStatus(\'' + r.uid + '\', this.value)">' + statusOptions(r.status) + '</select>' +
         '<button class="btn gh" onclick="resetProgress(\'' + r.uid + '\')">تصفير التقدم</button>' +
         '<button class="btn gh" onclick="deleteStudent(\'' + r.uid + '\')">حذف البيانات</button>' +
+        '<button class="btn ok" onclick="activateSub(\'' + r.uid + '\',30)">فعّل شهر</button>' +
+        '<button class="btn ok" onclick="activateSub(\'' + r.uid + '\',365)">فعّل سنة</button>' +
+        '<button class="btn no" onclick="cancelSub(\'' + r.uid + '\')">إلغاء الاشتراك</button>' +
       '</div>' : '') +
     '</div>';
   }).join("");
