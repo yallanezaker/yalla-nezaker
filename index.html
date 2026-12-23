@@ -8790,7 +8790,7 @@ window.ynAccount = accountPage;
 /* v105 — «مدى الحياة»: أي اشتراك بتاريخ أبعد من 2099 بيتحسب مدى الحياة */
 window.ynIsLife = function(){ try{ var u = parseInt(localStorage.getItem('yn_sub_until')||'0',10)||0; return u > 4070908800000 || localStorage.getItem('yn_sub_plan') === 'life'; }catch(e){ return false; } };
 </script>
-<style>.v66-bars{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 12px}.v66-bars .v66-wa{margin:0}.v66-fb .v66-ic{background:#EAF1FB;color:#1877F2}.v66-gofb{background:#1877F2}@media(min-width:700px){.v66-bars{grid-template-columns:1fr 1fr}}</style>
+<style>.v66-bars{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 12px;padding:10px 7px 0}.v66-bars .v66-x{top:-8px;left:-7px}.v66-bars .v66-wa{margin:0}.v66-fb .v66-ic{background:#EAF1FB;color:#1877F2}.v66-gofb{background:#1877F2}@media(min-width:700px){.v66-bars{grid-template-columns:1fr 1fr}}</style>
 <script>/* v66 — بار قناة الواتس في أول الصفحة الرئيسية (يتقفل ويفضل مخفي) */
 (function () {
 var KEY = 'yn_wa_hide';
