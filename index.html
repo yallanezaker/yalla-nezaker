@@ -2415,10 +2415,11 @@ db.runTransaction(function(tx){
 return tx.get(ref).then(function(snap){
 var remote = snap.exists ? snap.data() : null;
 var merged = mergeData(mine, remote || {});
+if(remote && typeof remote.subUntil === "number"){ merged.subUntil = remote.subUntil; }
 merged.email = gEmail || "";
 merged.updatedAt = now();
 merged._srv = firebase.firestore.FieldValue.serverTimestamp();
-tx.set(ref, merged, { merge: false });
+tx.set(ref, merged, { merge: true });   /* merge عشان منمسحش حقول الأدمن (الاشتراك) */
 return merged;
 });
 }).then(function(merged){
@@ -2934,52 +2935,35 @@ return ref.update(patch);
 }).catch(function(){});
 }catch(e){}
 }
+/* ---------- الاشتراك: بيتقرا من السحابة (users.subUntil أو أكواد مستخدمة) ---------- */
+function localSubUntil(){ try{ return parseInt(localStorage.getItem("yn_sub_until") || "0", 10) || 0; }catch(e){ return 0; } }
+function bumpSub(until){
+var u = Number(until || 0);
+if(!(u > 0)) return;
+if(u > localSubUntil()){ try{ localStorage.setItem("yn_sub_until", String(u)); }catch(e){} }
+}
+function pullSub(){
+if(!ready || !uid || !db) return;
+try{
+db.collection("users").doc(uid).get().then(function(s){
+if(s && s.exists) bumpSub(s.data().subUntil);
+}).catch(function(){});
+db.collection("codes").where("usedBy", "==", uid).get().then(function(s){
+var mx = 0;
+s.forEach(function(d){ var u = Number((d.data() || {}).until || 0); if(u > mx) mx = u; });
+bumpSub(mx);
+}).catch(function(){});
+}catch(e){}
+}
+
+/* مفيش انتظار موافقة: أي حساب جديد بيدخل على طول (الحظر لسه شغال) */
 function startGate(user){
-approval = "unknown";
-if(isAdmin){
 approval = "approved";
+ensureSelfDoc(user);
 openApp();
-ensureSelfDoc(user);   /* الأدمن مالوش مستند بيتعمل من بوابة الموافقة، فبنعمله هنا */
-return;
+pullSub();
 }
-var ref = docRef();
-var prov = "";
-try{ prov = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || ""; }catch(e){}
-ref.get().then(function(snap){
-if(!snap.exists){
-var st0 = preOK() ? "approved" : "pending";
-return ref.set({
-v: 1, name: gName || "", email: gEmail || "", photo: user.photoURL || "",
-provider: prov, createdAt: now(), status: st0, lastApply: now(), banned: false, vip: "", badge: "",
-_srv: firebase.firestore.FieldValue.serverTimestamp()
-}).then(function(){ return { status: st0 }; })
-.catch(function(){
-/* لو القواعد لسه مش مسموحة بالإيميل ده، نرجع للحالة العادية */
-if(st0 !== "approved") throw new Error("create failed");
-return ref.set({
-v: 1, name: gName || "", email: gEmail || "", photo: user.photoURL || "",
-provider: prov, createdAt: now(), status: "pending", lastApply: now(), banned: false, vip: "", badge: "",
-_srv: firebase.firestore.FieldValue.serverTimestamp()
-}).then(function(){ return { status: "pending" }; });
-});
-}
-var d = snap.data() || {};
-var st1 = d.status || "approved";
-if(preOK() && st1 === "pending"){
-return ref.update({ status: "approved" }).then(function(){ return { status: "approved" }; })
-.catch(function(){ return { status: st1 }; });
-}
-return { status: st1 };
-}).then(function(res){
-approval = res.status;
-if(approval === "approved"){ openApp(); }
-else { paintGate(); }
-watchGate(ref);   /* نفضل سامعين التغيير عشان لو اتوقف بعدين يتقفل فورًا */
-}).catch(function(){
-/* لو مقدرناش نقرأ (نت واقف) نفتح البرنامج بالبيانات المحلية بدل ما نقفله */
-approval = "approved"; openApp();
-});
-}
+
 function init(){
 if(typeof firebase === "undefined" || !firebase.initializeApp){ return; }
 if(!FBCFG.apiKey || FBCFG.apiKey.indexOf("__") === 0){ return; }
@@ -3099,6 +3083,7 @@ if(typeof settings === "function" && SESSION){ settings(); }
 else { try{ authPage("login"); }catch(e){} }
 },
 syncNow: function(){ pushNow(); },
+syncSub: pullSub,
 setBadge: setBadge,
 _gatePreview: function(kind){ approval = kind; paintGate(); },
 reapply: reapply,
