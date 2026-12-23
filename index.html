@@ -8790,7 +8790,7 @@ window.ynAccount = accountPage;
 /* v105 — «مدى الحياة»: أي اشتراك بتاريخ أبعد من 2099 بيتحسب مدى الحياة */
 window.ynIsLife = function(){ try{ var u = parseInt(localStorage.getItem('yn_sub_until')||'0',10)||0; return u > 4070908800000 || localStorage.getItem('yn_sub_plan') === 'life'; }catch(e){ return false; } };
 </script>
-<style>.v66-bars{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 12px;padding:10px 7px 0}.v66-bars .v66-x{top:-8px;left:-7px}.v66-bars .v66-wa{margin:0}.v66-fb .v66-ic{background:#EAF1FB;color:#1877F2}.v66-gofb{background:#1877F2}@media(min-width:700px){.v66-bars{grid-template-columns:1fr 1fr}}.yni{position:fixed;inset:0;z-index:99998;background:#0A2440;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .26s ease}.yni-out{opacity:0}.yni-stage{position:relative;display:flex;flex-direction:row-reverse;align-items:baseline;gap:16px;padding:0 26px 26px}.yni-word{overflow:hidden;font-family:"YN Kufi","Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700;font-size:54px;line-height:1.25;color:#fff;position:relative}.yni-word span{display:inline-block;transform:translateZ(0);clip-path:inset(0 0 0 100%)}.yni-w1 span{animation:yniDraw .62s cubic-bezier(.16,.84,.24,1) .10s forwards,yniSettle .5s cubic-bezier(.2,.9,.2,1) .10s forwards}.yni-w2{color:#F5B942}.yni-w2 span{animation:yniDraw .66s cubic-bezier(.16,.84,.24,1) .30s forwards,yniSettle .5s cubic-bezier(.2,.9,.2,1) .30s forwards}@keyframes yniDraw{0%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}@keyframes yniSettle{0%{transform:scale(1.07) rotate(-1.4deg)}60%{transform:scale(.985) rotate(.3deg)}100%{transform:scale(1) rotate(0)}}.yni-line{position:absolute;left:26px;right:26px;bottom:6px;width:calc(100% - 52px);height:12px;overflow:visible}.yni-line path{stroke-dasharray:260;stroke-dashoffset:260;animation:yniLine .55s cubic-bezier(.2,.8,.2,1) 1.02s forwards}@keyframes yniLine{to{stroke-dashoffset:0}}.yni-dot{position:absolute;top:-6px;left:18px;width:11px;height:11px;border-radius:50%;background:#F5B942;opacity:0;offset-path:path("M0,0 C 40,-46 120,-46 150,10");offset-rotate:0deg;animation:yniDot .8s cubic-bezier(.42,0,.58,1) 1.35s forwards}@keyframes yniDot{0%{opacity:0;offset-distance:0%}12%{opacity:1}100%{opacity:1;offset-distance:100%}}.yni-simple .yni-word span,.yni-simple .yni-line path,.yni-simple .yni-dot{animation:none}.yni-simple .yni-word span{clip-path:none}.yni-simple .yni-line path{stroke-dashoffset:0}.yni-simple .yni-dot{display:none}@media (max-width:380px){.yni-word{font-size:46px}}</style>
+<style>.v66-bars{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 12px;padding:10px 7px 0}.v66-bars .v66-x{top:-8px;left:-7px}.v66-bars .v66-wa{margin:0}.v66-fb .v66-ic{background:#EAF1FB;color:#1877F2}.v66-gofb{background:#1877F2}@media(min-width:700px){.v66-bars{grid-template-columns:1fr 1fr}}.yni{position:fixed;inset:0;z-index:99998;background:#0A2440;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .26s ease}.yni-out{opacity:0}.yni-stage{position:relative;display:flex;flex-direction:row-reverse;align-items:baseline;gap:16px;padding:0 26px 26px}.yni-word{overflow:visible;font-family:"YN Kufi","Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700;font-size:54px;line-height:1.25;color:#fff;position:relative}.yni-word span{display:inline-block;transform:translateZ(0);clip-path:inset(0 0 0 100%)}.yni-w1 span{animation:yniDraw .62s cubic-bezier(.16,.84,.24,1) .10s forwards,yniSettle .5s cubic-bezier(.2,.9,.2,1) .10s forwards}.yni-w2{color:#F5B942}.yni-w2 span{animation:yniDraw .66s cubic-bezier(.16,.84,.24,1) .30s forwards,yniSettle .5s cubic-bezier(.2,.9,.2,1) .30s forwards}@keyframes yniDraw{0%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}@keyframes yniSettle{0%{transform:scale(1.07) rotate(-1.4deg)}60%{transform:scale(.985) rotate(.3deg)}100%{transform:scale(1) rotate(0)}}.yni-line{position:absolute;left:26px;right:26px;bottom:6px;width:calc(100% - 52px);height:12px;overflow:visible}.yni-line path{stroke-dasharray:260;stroke-dashoffset:260;animation:yniLine .55s cubic-bezier(.2,.8,.2,1) 1.02s forwards}@keyframes yniLine{to{stroke-dashoffset:0}}.yni-simple .yni-word span,.yni-simple .yni-line path{animation:none}.yni-simple .yni-word span{clip-path:none}.yni-simple .yni-line path{stroke-dashoffset:0}@media (max-width:380px){.yni-word{font-size:46px}}.yni-w2{position:relative}.yni-hole{position:absolute;left:64.4%;top:15.6%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#0A2440;display:block}.yni-dot{position:absolute;left:64.4%;top:15.6%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#F5B942;display:block;opacity:0;animation:yniDotFly .9s cubic-bezier(.42,0,.58,1) 1.0s forwards}@keyframes yniDotFly{0%{opacity:0;transform:translate(-34px,-56px) scale(.7)}12%{opacity:1}55%{transform:translate(-16px,-26px) scale(1.05)}82%{transform:translate(2px,-2px) scale(.96)}100%{opacity:1;transform:translate(0,0) scale(1)}}.yni-simple .yni-dot{display:none}.yni-simple .yni-hole{display:none}</style>
 <script>/* v66 — بار قناة الواتس في أول الصفحة الرئيسية (يتقفل ويفضل مخفي) */
 (function () {
 var KEY = 'yn_wa_hide';
@@ -8866,9 +8866,8 @@ function html(simple) {
 return '<div class="yni" id="ynIntro">' +
 '<div class="yni-stage' + (simple ? ' yni-simple' : '') + '">' +
 '<div class="yni-word yni-w1"><span>يلا</span></div>' +
-'<div class="yni-word yni-w2"><span>نذاكر</span></div>' +
+'<div class="yni-word yni-w2"><span>نذاكر</span><i class="yni-hole"></i><i class="yni-dot"></i></div>' +
 '<svg class="yni-line" viewBox="0 0 240 12" aria-hidden="true"><path d="M4 8 C 60 2, 180 2, 236 7" fill="none" stroke="#F5B942" stroke-width="4" stroke-linecap="round"/></svg>' +
-'<span class="yni-dot"></span>' +
 '</div></div>';
 }
 function play() {
@@ -8887,10 +8886,12 @@ setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 26
 }
 el.addEventListener('click', end, { passive: true });
 el.addEventListener('touchstart', end, { passive: true });
-setTimeout(end, reduced() ? 700 : 2500);
+setTimeout(end, reduced() ? 700 : 3050);
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(play, 60); });
-else setTimeout(play, 60);
+/* من غير أي تأخير: الشاشة تظهر مع أول فريم عشان مفيش ومضة من الرئيسية */
+if (document.body) play();
+else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', play);
+else play();
 window.YNIntro = { play: play, reset: function () { try { sessionStorage.removeItem(KEY); } catch (e) {} } };
 })();</script>
 </body></html>
