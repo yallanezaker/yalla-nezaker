@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yalla Nezaker – Go to Learn</title><link rel="icon" type="image/png" href="assets/i65c8923e2f3b.png">
+<title>ذاكر معي – Go to Learn</title><link rel="icon" type="image/png" href="assets/i65c8923e2f3b.png">
 <meta name="theme-color" content="#08203A">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="يلا نذاكر">
+<meta name="apple-mobile-web-app-title" content="ذاكر معي">
 <link rel="apple-touch-icon" href="assets/i1ebc383d424a.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -1041,12 +1041,12 @@ function home(){const p=prog();
 const cards=S.map((s,i)=>`<div class="sc"><div class="ico">${s.e}</div><div class="sn"><b>${s.ar}</b><small>${s.n}</small></div><button class="sb" onclick="sub(${i})">ابدأ المذاكرة ›</button></div>`).join("");
 const soonCard=`<div class="sc off"><div class="ico">🇬🇧</div><div class="sn"><b>اللغة الإنجليزية</b><small>English</small></div><span class="sb off">قريبًا</span></div>`;
 const act=p.done?`<li>✅ أنهيت ${p.done} درسًا من أصل ${p.total}</li><li>✅ استمر في التعلم وحقق أهدافك</li>`:`<li>✅ لم نبدأ أي مادة بعد</li><li>✅ ابدأ الآن لتحقيق أهدافك</li>`;
-A.innerHTML=`<section class="hero"><div><h1>ابدأ رحلتك التعليمية الآن</h1><p>واحقق أفضل النتائج مع يلا نذاكر</p></div><div class="hcap">🎓</div></section>
+A.innerHTML=`<section class="hero"><div><h1>ابدأ رحلتك التعليمية الآن</h1><p>واحقق أفضل النتائج مع ذاكر معي</p></div><div class="hcap">🎓</div></section>
 <div class="row2"><div class="pbox"><h3>نسبة إنجازك</h3><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle cx="60" cy="60" r="52" class="rfg" stroke-dasharray="${(327*p.pct/100).toFixed(1)} 327"/></svg><b>${p.pct}%</b></div><p class="n">مستمر في التعلم ...</p></div>
 <div class="abox"><h3>🕐 أحدث الأنشطة</h3><ul>${act}</ul></div></div>
 <h2 id="subjects">المواد الدراسية</h2><div class="sgrid">${cards}</div>
 <div class="quote">🏆 المعرفة هي مفتاح مستقبلك المشرق</div>
-<footer class="foot">© 2025 - 2026 · يلا نذاكر · منصة تعليمية متكاملة لطلابنا الأعزاء</footer>`;}
+<footer class="foot">© 2025 - 2026 · ذاكر معي · منصة تعليمية متكاملة لطلابنا الأعزاء</footer>`;}
 function progressPage(){const p=prog();A.innerHTML=`<button class="b" onclick="home()">← Home</button><h1>📈 متابعة التقدم</h1><p class="n">${p.done} / ${p.total} دروس (${p.pct}%)</p>`+S.map((s,i)=>{const t=s.u.reduce((a,u)=>a+u.l.length,0);let d=0;s.u.forEach((u,j)=>u.l.forEach((l,k)=>{if(DONE[i+"-"+j+"-"+k])d++;}));const pc=t?Math.round(d*100/t):0;return `<div class="pr"><div class="prh"><span>${s.e} ${s.ar}</span><span class="n">${d}/${t}</span></div><div class="bar"><i style="width:${pc}%"></i></div></div>`;}).join("");}
 function sub(i){const s=S[i];A.innerHTML=`<button class="b" onclick="home()">← Home</button><h1>${s.e} ${s.n}</h1>`+s.u.map((u,j)=>`<h2>${u.n} <span class="n">(${u.l.filter((l,k)=>DONE[i+"-"+j+"-"+k]).length}/${u.l.length})</span></h2><div class="g">${u.l.map((l,k)=>`<div class="c l" onclick="les(${i},${j},${k})">${DONE[i+"-"+j+"-"+k]?"✅":"📘"} ${l[0]}</div>`).join("")}<div class="c l x" onclick="exam(${i},${j})">📝 Unit Exam</div></div>`+(u.v?`<div class="n" style="margin-top:8px">🎬 Videos for this unit:</div>`+u.v.map((v,n)=>`<div><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video ${n+1}</a></div>`).join(""):"")).join("")}
 function quiz(qs,box){return qs.map((q,n)=>{const o=sh([q[1],q[2],q[3]].filter(Boolean));return `<div class="q"><b>${n+1}. ${q[0]}</b>${o.map(x=>`<button class="o" data-c="${x==q[1]?1:0}" onclick="pick(this)">${x}</button>`).join("")}</div>`}).join("")+`<div class="n" id="sc"></div>`}
@@ -1157,7 +1157,7 @@ function home(){const p=prog();vnav(0);
   <div class="v-sec"><h2 id="subjects">المواد الدراسية</h2><span class="v-badge">${S.length} مواد</span></div>
   <div class="v-subs">${cards}</div>
   <div class="v-quote"><span>🏆</span><p>المعرفة هي مفتاح مستقبلك المشرق</p></div>
-  <footer class="v-foot">© 2025 - 2026 · يلا نذاكر</footer>`;}
+  <footer class="v-foot">© 2025 - 2026 · ذاكر معي</footer>`;}
 function sub(i){const s=S[i];vnav(1);const st=vstats(s,i);
  const units=s.u.map((u,j)=>{const dn=u.l.filter((l,k)=>DONE[i+"-"+j+"-"+k]).length;
   return `<div class="v-unit"><div class="v-uhead"><b><bdi dir="auto">${u.n}</bdi></b><span>${dn}/${u.l.length}</span></div>
@@ -1342,7 +1342,7 @@ function fireReminder(){const r=remindDue();if(!r)return false;
  const t=r.t;
  const body=t?("فاضل: "+t.s.ar+" — "+t.l[0]):"كل الدروس خلصت، افتح البرنامج وذاكر شوية";
  try{
-  const nn=new Notification("⏰ وقت المذاكرة — يلا نذاكر",{body:body,icon:YN_ICON,tag:"yn-reminder",lang:"ar",dir:"rtl"});
+  const nn=new Notification("⏰ وقت المذاكرة — ذاكر معي",{body:body,icon:YN_ICON,tag:"yn-reminder",lang:"ar",dir:"rtl"});
   nn.onclick=function(){try{window.focus();if(t)les(t.q[0],t.q[1],t.q[2]);else home();}catch(e){}try{nn.close();}catch(e){}};
   LS.set("yn_notified",r.d);
   return true;
@@ -1438,7 +1438,7 @@ function ynMark(kind){ return ''+
   '<path d="M48 108 Q72 100 98 108"/><path d="M48 118 Q72 110 98 118"/>'+
   '<path d="M142 108 Q168 100 192 108"/><path d="M142 118 Q168 110 192 118"/></g>'+
  '<path d="M22 120 L218 120 L208 141 L218 162 L22 162 L32 141 Z" fill="'+YN_NAVY+'"/>'+
- '<text x="120" y="151" text-anchor="middle" font-family="Noto Kufi Arabic,Tahoma,sans-serif" font-weight="700" font-size="29" fill="#FFFFFF" textLength="148" lengthAdjust="spacingAndGlyphs">يلا نذاكر</text>'+
+ '<text x="120" y="151" text-anchor="middle" font-family="Noto Kufi Arabic,Tahoma,sans-serif" font-weight="700" font-size="29" fill="#FFFFFF" textLength="136" lengthAdjust="spacingAndGlyphs">ذاكر معي</text>'+
  (kind==="compact"?"":('<text x="120" y="188" text-anchor="middle" font-family="Noto Kufi Arabic,Tahoma,sans-serif" font-weight="600" font-size="9" fill="'+YN_NAVY+'" textLength="152" lengthAdjust="spacingAndGlyphs">تعلم .. راجع .. امتحن</text>'))+
  (kind==="compact"?"":'<g fill="'+YN_NAVY2+'">'+
   '<path transform="translate(104,202)" d="M0 -7 L2.1 -2.1 L7 0 L2.1 2.1 L0 7 L-2.1 2.1 L-7 0 L-2.1 -2.1 Z"/>'+
@@ -1446,7 +1446,7 @@ function ynMark(kind){ return ''+
   '<path transform="translate(136,202)" d="M0 -7 L2.1 -2.1 L7 0 L2.1 2.1 L0 7 L-2.1 2.1 L-7 0 L-2.1 -2.1 Z"/></g>');
 }
 function ynLogo(kind){
-  return '<img alt="'+T("يلا نذاكر","Yalla Nezaker")+'" src="'+ART.logo+'">';
+  return '<img alt="'+T("ذاكر معي","Zaker Ma3i")+'" src="'+ART.logo+'">';
 }
 function injectLogo(){
   var sp=document.querySelector("#splash .logo"); if(sp)sp.innerHTML=ynLogo("full");
@@ -1555,7 +1555,7 @@ function home(){ if(!SESSION){ authPage("login"); return; } at("home",[]); vnav(
    '<div class="v-sec"><h2 id="subjects">'+T("المواد الدراسية","Subjects")+'</h2><span class="v-badge">'+S.length+" "+T("مواد","subjects")+'</span></div>'+
    '<div class="v-subs">'+cards+'</div>'+
    '<div class="v-quote"><span>🏆</span><p>'+T("المعرفة هي مفتاح مستقبلك المشرق","Knowledge is the key to a bright future")+'</p></div>'+
-   '<footer class="v-foot">© 2025 - 2026 · '+T("يلا نذاكر","Yalla Nezaker")+'</footer>';
+   '<footer class="v-foot">© 2025 - 2026 · '+T("ذاكر معي","Zaker Ma3i")+'</footer>';
 }
 
 /* ---------- المادة ---------- */
@@ -2177,7 +2177,7 @@ function fireReminder(){ var r=remindDue(); if(!r)return false;
   var t=r.t;
   var body=t?(T("فاضل: "+t.s.ar+" — "+t.l[0],"Next up: "+t.s.n+" — "+t.l[0])):T("كل الدروس خلصت، افتح البرنامج وذاكر شوية","All lessons are done. Open the app and revise a little");
   try{
-    var nn=new Notification(T("⏰ وقت المذاكرة — يلا نذاكر","⏰ Time to study — Yalla Nezaker"),
+    var nn=new Notification(T("⏰ وقت المذاكرة — ذاكر معي","⏰ Time to study — Zaker Ma3i"),
       {body:body,icon:YN_ICON,tag:"yn-reminder",lang:(LANG==="en"?"en":"ar"),dir:(LANG==="en"?"ltr":"rtl")});
     nn.onclick=function(){ try{ window.focus(); if(t)les(t.q[0],t.q[1],t.q[2]); else home(); }catch(e){} try{nn.close();}catch(e){} };
     LS.set("yn_notified",r.d); return true;
@@ -2231,7 +2231,7 @@ function fireBackupReminder(){ if(!bakDue())return false;
   LS.set("yn_bak_notified",dkey()); bakLogAdd("remind");
   if(notifPerm()!=="granted")return false;
   try{
-    var nn=new Notification(T("💾 معاد النسخة الاحتياطية — يلا نذاكر","💾 Time for your backup — Yalla Nezaker"),
+    var nn=new Notification(T("💾 معاد النسخة الاحتياطية — ذاكر معي","💾 Time for your backup — Zaker Ma3i"),
       {body:T("احفظ نسخة من تقدمك قبل ما تقفل البرنامج","Save a copy of your progress before you close the app"),
        icon:YN_ICON,tag:"yn-backup",lang:(LANG==="en"?"en":"ar"),dir:(LANG==="en"?"ltr":"rtl")});
     nn.onclick=function(){ try{ window.focus(); backupPage(); }catch(e){} try{nn.close();}catch(e){} };
@@ -2702,7 +2702,7 @@ var SIDE=[
 ];
 function buildNav(){
   var n=document.querySelector(".v-nav"); if(!n)return;
-  var h='<div class="yn-side-top"><div class="slogo"><img alt="" src="'+ART.logo+'"></div><b>'+T("يلا نذاكر","Yalla Nezaker")+
+  var h='<div class="yn-side-top"><div class="slogo"><img alt="" src="'+ART.logo+'"></div><b>'+T("ذاكر معي","Zaker Ma3i")+
     '</b><small><i></i><span>'+T("معًا نحو التفوق","Towards excellence")+'</span><i></i></small></div>';
   for(var i=0;i<SIDE.length;i++){ var it=SIDE[i];
     h+='<a data-k="'+it.k+'" onclick="'+it.fn+'" title="'+T(it.ar,it.en)+'"><i>'+navIcon(it.k)+'</i><span>'+T(it.ar,it.en)+'</span></a>'; }
@@ -2747,16 +2747,16 @@ function home(){ if(!SESSION){ authPage("login"); return; } at("home",[]); vnav(
      '<path d="M600 0 H188 C288 66 336 150 358 232 H600 Z" fill="url(#yhs)"/>'+
      '<path d="M600 0 H352 C404 72 424 152 434 232 H600 Z" fill="#C9D5E5" opacity=".38"/></svg>'+
    '<div class="yh-brand">'+
-   '<div class="yh-txt" dir="'+(LANG==="en"?"ltr":"rtl")+'"><h1>'+T("يلا نذاكر","Yalla Nezaker")+'</h1>'+
+   '<div class="yh-txt" dir="'+(LANG==="en"?"ltr":"rtl")+'"><h1>'+T("ذاكر معي","Zaker Ma3i")+'</h1>'+
    '<div class="yh-tag"><i></i><span>'+T("تعلم .. راجع .. امتحن","learn · revise · test")+'</span><i></i></div></div>'+
    '</div>'+
    '<div class="yn-chip" dir="'+(LANG==="en"?"ltr":"rtl")+'"><span class="ci"><img alt="" src="'+ART.cap+'"></span>'+
-   '<div><b>'+T("مرحبًا بك في برنامج يلا نذاكر","Welcome to Yalla Nezaker")+'</b>'+
+   '<div><b>'+T("مرحبًا بك في برنامج ذاكر معي","Welcome to Zaker Ma3i")+'</b>'+
    '<small>'+T("معًا نحو التفوق والنجاح","Together towards excellence")+'</small></div></div>'+
    '</header>'+
    '<div class="yn-main"><div class="yn-dash"><div class="yn-colA">'+
    '<div class="yn-banner"><div class="bt"><h2>'+T("ابدأ رحلتك التعليمية الآن","Start your learning journey now")+'</h2>'+
-   '<p>'+T("واحقق أفضل النتائج مع يلا نذاكر","and get the best results with Yalla Nezaker")+'</p>'+
+   '<p>'+T("واحقق أفضل النتائج مع ذاكر معي","and get the best results with Zaker Ma3i")+'</p>'+
    '<svg viewBox="0 0 200 10" aria-hidden="true"><path d="M2 8 Q100 1 198 6" fill="none" stroke="rgba(245,185,66,.9)" stroke-width="2.6" stroke-linecap="round"/></svg></div>'+
    '<img class="ba" alt="" aria-hidden="true" src="'+ART.banner_art+'"></div>'+
    '<div class="yn-grid" id="subjects">'+cards+'</div>'+
@@ -2770,7 +2770,7 @@ function home(){ if(!SESSION){ authPage("login"); return; } at("home",[]); vnav(
    '<p>'+T("المعرفة هي مفتاح مستقبلك المشرق","Knowledge is the key to your bright future")+'</p></div>'+
    '</aside></div></div>'+
    '<footer class="yn-foot"><img class="fb" alt="" aria-hidden="true" src="'+ART.footbook+'">'+
-   '<span class="fm"><i></i><span>'+T("يلا نذاكر .. منصة تعليمية متكاملة لطلابنا الأعزاء","Yalla Nezaker .. a complete learning platform for our students")+'</span><i></i></span>'+
+   '<span class="fm"><i></i><span>'+T("ذاكر معي .. منصة تعليمية متكاملة لطلابنا الأعزاء","Zaker Ma3i .. a complete learning platform for our students")+'</span><i></i></span>'+
    '<span class="fc">© 2025 - 2026</span></footer>'+
    '</div>';
 }

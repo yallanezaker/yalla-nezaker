@@ -1,10 +1,10 @@
-/* يلا نذاكر — service worker
+/* ذاكر معي — service worker
    التطبيق يفتح ويشتغل من غير نت بعد أول تحميل.
    صور الدروس تتكاش أول مرة، وفيديوهات الدروس تتكاش أول ما تتفرج عليها
    (مش بننزّل الـ 328 ميجا كلهم مرة واحدة).
    غرفة المذاكرة (Jitsi) وفيديوهات يوتيوب لازم نت. */
 
-const SHELL_CACHE = 'yn-shell-v119';   /* index.html + manifest */
+const SHELL_CACHE = 'yn-shell-v120';   /* index.html + manifest */
 const ASSET_CACHE = 'yn-assets';     /* صور الدروس (أسماء ثابتة بالمحتوى) */
 const VIDEO_CACHE = 'yn-videos';     /* فيديوهات اتفرج عليها المستخدم */
 const SHELL_URLS = ['./', './index.html', './manifest.webmanifest'];
@@ -267,7 +267,7 @@ function remDue(cfg, now) {
   return cur >= target;
 }
 async function remShow(cfg) {
-  const title = '⏰ وقت المذاكرة — يلا نذاكر';
+  const title = '⏰ وقت المذاكرة — ذاكر معي';
   const body = cfg && cfg.body ? cfg.body : 'افتح البرنامج وذاكر درس واحد النهاردة';
   await self.registration.showNotification(title, {
     body, tag: 'yn-reminder', renotify: true, lang: 'ar', dir: 'rtl',
