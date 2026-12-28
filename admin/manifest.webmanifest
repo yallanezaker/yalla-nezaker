@@ -1,6 +1,6 @@
 {
  "id": "/yalla-nezaker/admin/",
- "name": "إدارة يلا نذاكر",
+ "name": "إدارة ذاكر معي",
  "short_name": "إدارة",
  "lang": "ar",
  "dir": "rtl",
@@ -10,7 +10,7 @@
  "orientation": "any",
  "background_color": "#0A2440",
  "theme_color": "#0A2440",
- "description": "لوحة إدارة يلا نذاكر: الطلبة، الإحصائيات، الشارات ودرجات VIP",
+ "description": "لوحة إدارة ذاكر معي: الطلبة، الإحصائيات، الشارات ودرجات VIP",
  "icons": [
   {
    "src": "../assets/admin-icon-192.png",
